@@ -44,13 +44,6 @@ def signs(g, i, m):
     return int(at(i) > at(i-2))
 
 
-def switches(g, t, m):
-    n = len(g)
-    length = n if n % 2 == 0 else 2*n
-    return [(i, signs(g, i, m)) for i in range(t % 2, length, 2)
-            if signs(g, i, m) != signs(g, i+2, m)]
-
-
 def check_lift(z, period):
     n = len(z)
     h = tuple(accumulate(v-1 for v in z))
@@ -102,13 +95,12 @@ def check_lift(z, period):
         t += 1
 
     final = len(history)-1
-    current = switches(history[-1], final, m)
-    endpoints = current
-    if 0 < 2*m < n and period < n:
-        if n % 2:
-            require(len(current) >= 6)
-        elif 2*m != n-2:
-            require(len(current) >= 4)
+    last = history[-1]
+    endpoints = [(i, signs(last, i, m)) for i in range(n)
+                 if signs(last, i, m) != signs(last, i+2, m)]
+    current = endpoints
+    if 2 < period < n:
+        require(len(current) >= 4)
 
     for t in range(final-1, -1, -1):
         old = history[t]
@@ -117,10 +109,15 @@ def check_lift(z, period):
             j = i+1 if signs(old, i+1, m) == peak else i-1
             require(signs(old, j, m) == peak != signs(old, j+2, m))
             require(score(old, t, j, peak) >= score(history[t+1], t+1, i, peak))
+            if peak:
+                require(value(old, j) == value(history[t+1], i))
             if t >= t0:
                 require(j == i+1)
             previous.append((j, peak))
-        require(all(a[0] < b[0] for a, b in zip(previous, previous[1:])))
+        for parity in [0, 1]:
+            ordered = [i for i, _ in previous if i % 2 == parity]
+            require(ordered == sorted(ordered))
+        require(len({i % n for i, _ in previous}) == len(previous))
         current = previous
 
     V = [v*n-i*m for i, v in enumerate(initial)]
@@ -131,33 +128,52 @@ def check_lift(z, period):
             require(max(V)-val <= n*m)
         else:
             require((val-min(V))*n <= n**3+10*nR*nR)
+    roots = {i: j for (i, peak), (j, _) in zip(endpoints, current) if peak}
+    valleys = {j % n for j, peak in current if not peak}
+    for i, j in roots.items():
+        level = value(initial, j)
+        require(level in [value(initial, j-1), value(initial, j+1)])
+        for step in (2, -2):
+            for count in range(1, n+1):
+                k = j+step*count
+                require(value(initial, k) <= level)
+                if k % n in valleys:
+                    break
+            else:
+                raise ArithmeticError("missing valley")
+        if period < n:
+            k = roots[(i+period) % n]
+            require((value(initial, k)-level-period*m//n) % m == 0)
+            require(any(0 < (v-j) % n < (k-j) % n for v in valleys))
+            require(any(0 < (v-k) % n < (j-k) % n for v in valleys))
     return len(current)
 
 
 def switches_of_four():
-    # Two families with two independent choices each.
-    n, b = 80, 5
-    groups = [(i, i+b, j, j+b) for i, j in
-              [(1, 16), (2, 17), (27, 44), (28, 45)]]
+    # Variable weights b+1,...,2b in each of two families.
+    n, b = 100, 3
+    groups = [(i+k, i+b+2*k, j+k, j+b+2*k)
+              for i, j in [(0, 16), (33, 49)] for k in range(1, b+1)]
     all_sites = {i for group in groups for i in group}
-    require(len(all_sites) == 16)
+    require(len(all_sites) == 8*b)
     baseline = None
-    for bits in product(range(2), repeat=4):
+    for bits in product(range(2), repeat=2*b):
         z = [1]*n
         for bit, group in zip(bits, groups):
             for i, val in zip(group, (bit, 1-bit, 1-bit, bit)):
                 z[i] = val
-        for i in range(60, 68):
+        for i in range(77, 89):
             z[i] += 1
         require(sum(z) == n)
         V = scaled_primitive(z)
         if baseline is None:
             baseline = V
-        for low, high, delta in [(9, 14, sum(bits[:2])),
-                                 (36, 41, sum(bits[2:])),
-                                 (54, 59, 0), (71, 76, 0)]:
-            require(all(V[k]-baseline[k] == n*b*delta for k in range(low, high)))
-    print("two independent shifts, all 16 assignments checked")
+        delta1 = sum((b+k)*bit for k, bit in enumerate(bits[:b], start=1))
+        delta2 = sum((b+k)*bit for k, bit in enumerate(bits[b:], start=1))
+        for low, high, delta in [(11, 14, delta1), (44, 47, delta2),
+                                 (62, 68, 0), (91, 96, 0)]:
+            require(all(V[k]-baseline[k] == n*delta for k in range(low, high)))
+    print("two independent weighted shifts, all 64 assignments checked")
 
 
 def main():

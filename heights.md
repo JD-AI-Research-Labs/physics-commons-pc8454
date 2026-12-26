@@ -20,11 +20,7 @@ $$
                          D=N+10R^2.                                \tag{2}
 $$
 
-We prove the following deterministic implication for the least eventual period $T$. If $T<N$ then at least one of the following holds.
-
-* $m=0$, or $N$ is even and $m\in\{N/2-1,N/2\}$.
-* $\max V-\min V\le2D$.
-* There are four cyclically ordered **distinct** vertices that are respectively high, low, high, low.
+We prove a necessary condition on the **initial word** for the least eventual period to satisfy $2<T<N$. We will find high and low vertices in alternating order. Moreover two high vertices must have primitive heights satisfying an exact congruence, and these heights are selected by maximization over nearby sites. The proof uses the rounded averaging dynamics of two complementary fields.
 
 ## 1. The periodic binary word
 
@@ -98,12 +94,25 @@ Take $t_0$ after which the binary translation of §1 holds. From then on $w_i\in
 
 Along a peak trajectory the value of $G$ cannot increase. By (4) at the visit to $j$ this implies $G_i(0)\ge G_j(0)$. Thus $V_i\ge\max V-\rho N$. For a valley use $H_i(0)\ge H_j(0)-10R^2$ and $H_j(0)=-V_j+(1/2-\rho)j+\varepsilon_j$, $-1/2\le\varepsilon_j\le0$. This gives $V_i\le\min V+N+10R^2$. The alternating ancestors are therefore high and low as in (2).
 
-## 4. Parity and repetitions
+## 4. The extra constraint from a repeated block
 
-Assume now $0<m<N/2$, $T<N$ and $\max V-\min V>2D$. In the eventual binary word the support of $w$ consists of disjoint consecutive pairs, one at the position of each one of $h$ and the following position. In particular every parity list used below has both bit values.
+Take **both** space-time parities and call the ancestors at time zero of all switches at time $2t_0+N$ the surviving peaks and valleys. These sets on the line are periodic with period $N$ since translating by $N$ preserves the difference bits and the ancestor rules, interchanging the two parity lists when $N$ is odd.
 
-If $N$ is odd, $T$ is odd and $N/T\ge3$. The list in steps of two over a spatial length $2N$ is a repeated word with at least three copies, since each $T$ steps in the list give displacement $2T$. Hence there are at least three peaks and three valleys over $2N$. Their ancestors are six or more alternately typed positions. If there were no four cyclically alternating distinct high and low vertices in one period of $V$, the two kinds of vertices would be contained in two disjoint cyclic intervals. Indeed the high and low sets are disjoint, and the list after deleting vertices of neither kind would have at most two switches. Over two consecutive periods any cyclically alternating selection would thus have size at most four, a contradiction.
+Suppose $2<T<N$. We have $0<m<N/2$ by §1, since at $m=N/2$ the word is alternating. Each final parity list has both bit values. Indeed each one of the isolated binary ones contributes a disjoint pair of occupied sites to $w$, one of each parity, with $2m<N$ in a spatial period. When $N$ is odd take two spatial periods to count on each parity.
 
-If $N$ is even the parity list has length $N/2$ and $m$ ones. If $T$ is even it repeats at least twice, with block length $T/2$. If $T$ is odd the list repeats $N/(2T)$ times, with block length $T$. Whenever the repetition count is at least two, there are at least two peaks and two valleys in one spatial length $N$, giving the required four ancestors.
+**Exact transmission of peak values.** On either parity consider a surviving peak and the two neighboring surviving valleys on that list. Track this triple in forward time. At each step the peak value cannot increase by §3. Yet the maximum of $G$ on the interval between the two valleys, restricted to this parity, cannot decrease. To see this, both endpoints are local minima, and the left endpoint is strictly below the next value. The right endpoint is at most the preceding value. An interior maximizer $i$ exists, since the tracked peak lies strictly between the endpoints. Both $i-1$ and $i+1$ lie in the new closed interval on the next parity. One has new value at least $G_i(t)$, since $G_i(t+2)\ge G_i(t)$ and (3) rounds the average of these two integer values upward. This proves the assertion. At the final time only one peak lies between the two valleys and it attains the interval maximum. The two opposite monotonicities imply
 
-The remaining possibility is $T=N/2$ odd. Write $d=N/2$. In the length-$d$ parity list, consecutive physical sites modulo $d$ correspond to positions differing by $(d+1)/2$ modulo $d$, the inverse of two. Its $m$ occupied positions are therefore paired at cyclic distance $(d-1)/2$ by the isolated ones of the length-$d$ word of $h$. If there is only one run of ones in this list, then $m$ is even and a middle position of that run is at distance at most $m/2$ from all other positions in the run. Its partner forces $m\ge d-1$. This gives the stated exception. Otherwise two peaks and two valleys suffice as above.
+* the tracked peak's value is constant throughout its trajectory,
+* its starting value is the maximum of $G(0)$ between the neighboring surviving valleys on its parity list.
+
+At a peak $i$ at time zero at least one of the two neighboring sites $i\pm1$ has the **same initial value of $G$**. In fact $h_i+h_{i-1}>0$ implies $h_i\ge0$, and $h_{i+1}+h_{i+2}\le0$ implies $h_{i+1}\le0$, since the increments of $h$ are at least $-1$. The same lower bound on $h_{i+1}-h_i$ forces $h_i=0$ or $h_{i+1}=0$.
+
+**Two separated high vertices.** Take any final peak and the peak $T$ sites farther right, using both parity lists as necessary. The final $h$ has spatial period $T$, so the values of $G$ there differ by $\rho T=mT/N$, an integer strictly between zero and $m$. Let their ancestors be $a,c$ in this order of labeling. Exact transmission yields
+$$
+               G_c(0)-G_a(0)\equiv mT/N\pmod m .                   \tag{5}
+$$
+This holds with any lifts of $a,c$ since $G_{i+N}=G_i+m$. In particular they are distinct modulo $N$.
+
+Each of the two arcs separating these vertices on the ring must contain a surviving valley. Otherwise take lifts joined by a valley-free interval. If the lifts have the same parity they are both maximizers between the same two neighboring surviving valleys on that list. If the parities differ, the two immediate neighbors of either peak belong to the closed interval between the other peak's neighboring surviving valleys on the other list. Indeed the arc has no surviving valley and the peaks are distinct from all valleys. The equal-value neighbor and the maximizing property give each value at most the other. In both cases equality contradicts (5).
+
+Thus there are four distinct, cyclically ordered vertices $a,b,c,d$, respectively high, low, high, low, with (5). Furthermore on any interval around $a$ containing no low vertex, $G_a(0)$ is the maximum of $G(0)$ on its parity, and likewise at $c$. These statements use the orientation chosen in §1. The proof includes odd sizes, and also the case $T=N/2$ odd when a shift by $T$ interchanges parity lists.

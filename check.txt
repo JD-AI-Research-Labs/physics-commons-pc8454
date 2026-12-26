@@ -1,4 +1,4 @@
-two independent shifts, all 16 assignments checked
+two independent weighted shifts, all 64 assignments checked
 N 3 words 10 traces 4 periods {1: 4, 3: 6}
 N 4 words 31 traces 9 periods {1: 9, 2: 6, 4: 16}
 N 5 words 101 traces 21 periods {1: 21, 5: 80}
@@ -7,11 +7,11 @@ N 7 words 1128 traces 162 periods {1: 162, 7: 966}
 N 8 words 3823 traces 483 periods {1: 481, 2: 478, 4: 16, 8: 2848}
 N 9 words 13051 traces 1453 periods {1: 1453, 3: 6, 9: 11592}
 N 10 words 44803 traces 4492 periods {1: 4481, 2: 4482, 5: 240, 10: 35600}
-repeated word, N 34 T 17 switches 2
 repeated word, N 34 T 17 switches 4
+repeated word, N 34 T 17 switches 8
 repeated word, N 63 T 21 switches 12
-repeated word, N 72 T 18 switches 8
+repeated word, N 72 T 18 switches 16
 N 15 12 stress cases, switches traced 40
-N 32 12 stress cases, switches traced 22
+N 32 12 stress cases, switches traced 46
 N 63 12 stress cases, switches traced 50
-N 90 12 stress cases, switches traced 22
+N 90 12 stress cases, switches traced 44

@@ -2,10 +2,9 @@
 
 Use the quantities $V,R,D,m$ in [the deterministic proof](heights.md). Throughout, random words are uniform on the strings of length $N$ with letters in $\{0,1,2,3\}$ and sum $N$. Put $\omega=\max V-\min V$. We prove
 $$
-   \Pr\big(\omega\le2D\ \text{or four cyclically alternating
-                            high and low vertices exist}\big)=O(1/N).         \tag{5}
+                  \Pr(2<T<N)\le C \tau(N)(\log N)^{26}/N^2,        \tag{6}
 $$
-The key is to vary the heights of two disjoint arcs separately while preserving both the total and the height residue. A single near-tie has the wrong order for (5).
+where $\tau(N)$ counts divisors. We vary the heights of two disjoint arcs separately while preserving both the total and the height residue. One height condition is an exact congruence, the other a near-tie.
 
 ## 1. Sampling and elementary estimates
 
@@ -13,99 +12,89 @@ Equivalently take independent letters with probabilities proportional to $1,q,q^
 
 With a universal sufficiently small $c>0$,
 $$
-                          \mathbb E e^{cR^2/N}\le C.                         \tag{6}
+                          \mathbb E e^{cR^2/N}\le C.                         \tag{7}
 $$
-Indeed the uncentered $h$ can be taken to be partial sums of $z_i-1$ starting at zero. On the first half, before conditioning, the maximum absolute partial sum has tail $C e^{-c u^2/N}$ at height $u$ by the exponential martingale inequality for bounded independent increments. Explicitly apply the maximal inequality to the exponential of the sum or its negative, using the centered one-step bound $\mathbb E e^{t(z_i-1)}\le e^{Ct^2}$ and optimizing over $t$. Conditioning costs only a constant there. On the second half use reversed partial sums from the other end. This bounds the oscillation of $h$, proving (6).
+Indeed the uncentered $h$ can be taken to be partial sums of $z_i-1$ starting at zero. On the first half, before conditioning, the maximum absolute partial sum has tail $C e^{-c u^2/N}$ at height $u$ by the exponential martingale inequality for bounded independent increments. Explicitly apply the maximal inequality to the exponential of the sum or its negative, using the centered one-step bound $\mathbb E e^{t(z_i-1)}\le e^{Ct^2}$ and optimizing over $t$. Conditioning costs only a constant there. On the second half use reversed partial sums from the other end. This bounds the oscillation of $h$, proving (7).
 
-We use an elementary small-oscillation estimate. On any fixed interval of at least $c_*N$ consecutive indices, and for $x>0$, there is an event $E(x)$ depending only on letters in this interval such that
+Except on an event of probability $O(N^{-3})$, we have
 $$
-       \{\omega\le x N^{3/2}\}\subset E(x),\qquad
-                   \Pr(E(x))\le C_{c_*}(x+N^{-1/2})^{24}.                    \tag{7}
+       R\le \sqrt N\log N,\qquad
+                  \omega>N^{3/2}/(\log N)^2.                       \tag{8}
 $$
-Choose 24 disjoint subintervals of equal length $2l+1$, with $l\asymp N$ and total length at most $N/2$. Require
+For the second assertion take $k=\lceil\log N\rceil$ disjoint intervals of length $2l+1$, $l=\lfloor N/(8k)\rfloor$. On every one, with left endpoint $a$, small oscillation would require
 $$
-                     |V_{a+2l}-2V_{a+l}+V_a|\le 2xN^{3/2}
+      |V_{a+2l}-2V_{a+l}+V_a|\le 2N^{3/2}/(\log N)^2.
 $$
-on each, where $a$ is the subinterval's start. These differences only use the internal letters. Indeed each equals
+This difference equals $\sum_{j=1}^l(h_{a+l+j}-h_{a+j})$ and uses only the letters in that interval. The coefficient of $z_{a+i}-1$ is $i-1$ for $1\le i\le l+1$. Before conditioning, pair positions $i$ and $i+\lfloor l/2\rfloor$ for $1\le i\le\lfloor l/2\rfloor$. Reveal each pair except for the order when its two letters are zero and one in some order. With probability at least $1-C e^{-cl}$ at least $cl$ independent fair orders remain by binomial concentration. They have identical effect size $\lfloor l/2\rfloor$ on the tested difference. A sum of $s$ fair bits has largest atom $O(s^{-1/2})$ by the central binomial bound. Thus the probability for one test is at most
 $$
-                  \sum_{j=1}^l(h_{a+l+j}-h_{a+j}).
+             C\left(1+\frac{N^{3/2}}{l(\log N)^2}\right)l^{-1/2}
+                             \le C(\log N)^{-1/2}.
 $$
-The coefficient of $z_{a+k}-1$ is $k-1$ for $1\le k\le l+1$. Before conditioning, pair positions $k$ and $k+\lfloor l/2\rfloor$ for $1\le k\le\lfloor l/2\rfloor$. Reveal each pair except for the order when its two letters are zero and one in some order. With probability $1-C e^{-cN}$ at least $cN$ independent fair orders remain by binomial concentration. They have identical effect size $\lfloor l/2\rfloor$ on the tested difference. Since a sum of $k$ fair bits has largest atom $O(k^{-1/2})$ by the central binomial bound, this gives probability at most $C(x+N^{-1/2})$ for each test. The tests are independent before conditioning. The constant cost to condition these subintervals gives (7).
+The $k$ tests are independent before conditioning, and conditioning their combined support costs only a constant. This gives the required bound. The first assertion of (8) follows from (7).
 
-## 2. Reducing to separated arcs
+## 2. Residue bounds
 
-The event $\omega\le2D$ and also the possibility of alternating high and low vertices with some successive gap at most $N^{3/4}$ have combined probability $O(N^{-2})$. Outside the exceptional tail $R>N^{1/2+1/16}$ in (6), either event implies
-$$
-                    \omega\le 2D+R N^{3/4}\le C N^{3/2-3/16}
-$$
-by (1)–(2). Apply (7).
-
-For the remaining quadruples group $R$ by $R\le K\sqrt N$ and, for $K>1$, $R>K\sqrt N/2$, using $K=1,2,4,\dots$. Group the smallest cyclic gap by
-$$
-              \rho N/2<\text{smallest gap}\le\rho N,\qquad
-              \rho=2^{-j},\quad j\ge2,\quad \rho>N^{-1/4}.
-$$
-Here $\rho$ is just a scale parameter. We necessarily have
-$$
-             D\le C K^2N,\qquad
-       \omega\le 2D+R\rho N\le C K^2\rho N^{3/2}.                    \tag{8}
-$$
-
-For each $\rho$ partition the ring into $O(1/\rho)$ intervals of length at most $\rho N/40$, using almost equal lengths. The four witnesses lie in four distinct cyclically ordered intervals $A,B,C,D'$ with gaps at least $\rho N/3$. Take the high witnesses in $A,C$ and the low ones in $B,D'$. There are at most $C_0\rho^{-4}$ choices. For one choice the two necessary near-ties are
-$$
-     |\max_A V-\max_C V|\le C_1K^2N,\qquad
-     |\min_B V-\min_{D'} V|\le C_1K^2N.                              \tag{9}
-$$
-All constants here are independent of $K,\rho,N$.
-
-## 3. Two independent variations
-
-Choose blocks of letters just before and after each of $A$ and $B$, within the intervening gaps. Each of the four blocks has length $2b$ with $b=\lfloor\rho N/100\rfloor$. Take them disjoint, with at least two spare sites at each end between the blocks and the test intervals. In particular there is room in the shared gap between $A$ and $B$. Fix also a contiguous unused interval of length at least $N/8$ disjoint from all four blocks. This is possible since there are only four short blocks. In (7) take this unused interval and $x=C K^2\rho$ as in (8).
-
-For each of $A$ and $B$, pair its two blocks into $b$ groups of four sites
-$$
-                        i,\ i+b,\ j,\ j+b
-$$
-with $i$ running through the first half of the preceding block and $j$ its counterpart in the following block. Unwrap the ring with the cut in a spare gap away from these constructions. Call the group active when the letters in order are either $(0,1,1,0)$ or $(1,0,0,1)$. Reveal all the other letters and which groups are active, keeping the choices within active groups hidden. These choices are independent fair bits even under the sum condition, as both alternatives have the same total. They also have identical first moments along the ring.
-
-In fact switching from the first to the second alternative adds one to $h$ on $[i,i+b)$ and subtracts one on $[j,j+b)$, up to a common additive constant in $h$. Its centered version therefore has exactly these changes. Consequently $V$ is raised by $b$ throughout the enclosed test interval and unchanged on the other three test intervals, up to an overall constant. This is the reason for using four sites. It makes the two tests (9) depend on separate collections of fair bits, with each switch changing the relevant difference by $b$.
-
-Divide the groups in each family deterministically into two batches of almost equal size, called 1 and 2. Except on an event of probability $C\sqrt N e^{-c b}$ each of the four batches has at least $c b$ active groups, by independent binomial concentration before conditioning. On this good event, even after revealing all choices of one batch in each family, (9) has conditional probability at most
-$$
- \left(\frac{C(1+K^2N/b)}{\sqrt b}\right)^2
-                              \le \frac{C K^4}{N\rho^3}.          \tag{10}
-$$
-Indeed each test asks for a binomial sum in an interval of length $O(K^2N/b)$. This calculation concerns the two tests at the displayed deterministic tolerances, regardless of the actual $R$.
-
-## 4. Paying for the smallest gaps and large slopes
-
-We justify how to keep the additional savings from (6) and (7) when applying (10). These savings allow the sum over all scales without logarithmic factors.
-
-Denote the information revealed before either batch of choices by $\mathcal F_0$, and the information after additionally revealing batch $j$ from both families by $\mathcal F_j$ for $j=1,2$. Both the good event and $E(C K^2\rho)$ in (7) are $\mathcal F_0$-measurable. The latter is necessary by (8). Let $Y=(h_i-\bar h)_i$ and $Y_j=\mathbb E[Y\mid\mathcal F_j]$. Since $Y$ is linear in the centered letters and the two batches of choices are conditionally independent given $\mathcal F_0$,
-$$
-                           Y=Y_1+Y_2-Y_0 .
-$$
-For $K>1$ and large $N$, at least one of $\|Y_j\|_\infty$, $j=0,1,2$, must exceed $K\sqrt N/10$ on the specified $R$ range. For each $j$ the probability of this event is at most $C e^{-cK^2}$ by conditional Jensen applied to (6), since the exponential of the squared norm is convex. When $K=1$ the whole sample space can be used, increasing $C$.
-
-For each of those at most three $\mathcal F_j$-measurable alternatives, intersect it with the event from (7). Its probability is bounded by the geometric mean of the two bounds, hence at most
-$$
-                          C e^{-cK^2}(K^2\rho)^{12}.
-$$
-Conditional on $\mathcal F_j$ we still have (10) on the good event, for $j=0$ as well by averaging. Multiplying, and summing over the interval choices, bounds the contribution at $K,\rho$ by
-$$
-                \frac{C}{N} K^{28} e^{-cK^2}\rho^5 .
-$$
-This is summable in both dyadic parameters. The bad-batch exceptions need be counted only once per interval choice and $\rho$, independent of $K$. Their total is negligible since $b\ge c N^{3/4}$. Together with §2 this proves (5).
-
-## 5. Residue exceptions and a matching lower bound
-
-For clarity we recall the Fourier calculation of [Kuang, §2](https://github.com/fykuang02/PC-8454/blob/v1/README.md). Let $A_N=[x^N]\,(1+x+x^2+x^3)^N$. At Fourier index $j$ write $q=N/\gcd(N,j)$ and $r=q/\gcd(q,2)$. Up to a constant phase the character sum over initial words is
+We recall the Fourier calculation of [Kuang, §2](https://github.com/fykuang02/PC-8454/blob/v1/README.md). Let $A_N=[x^N]\,(1+x+x^2+x^3)^N$. At Fourier index $j$ write $q=N/\gcd(N,j)$ and $r=q/\gcd(q,2)$. Up to a constant phase the character sum over initial words is
 $$
       [x^N]\,(1-(-x)^q)^{N/q}(1-(-x^2)^r)^{N/r}
 $$
 by factoring $(1+x)(1+x^2)$ and multiplying over roots of unity. For $q\ge3$ the modulus is at most $2^{N/q+N/r}\le2^N$. For $q=2$ combine the factors as $(1-x^4)^{N/2}(1+x^2)^{N/2}$ to get the same bound. Also $A_N\ge3^N/(2N+1)$ by keeping only letters $0,1,2$ and using symmetry and unimodality of their sum counts, preserved by convolution with three consecutive ones. Fourier inversion gives
 $$
-            \left|\Pr(M=k)-1/N\right|\le (2N+1)(2/3)^N
-                     \qquad(0\le k<N).                             \tag{11}
+            \left|\Pr(M=j)-1/N\right|\le (2N+1)(2/3)^N .            \tag{9}
 $$
-Thus the at most four residues in the first exception of [the deterministic argument](heights.md) contribute $O(1/N)$. Also $M=0$ forces $T=1$, providing a lower bound $(1-o(1))/N$ on the probability of $T<N$.
+In particular $\mathbb E[\mathbf1_{\{m>0\}}/m]\le C(\log N)/N$, with the integrand taken as zero at $m=0$.
+
+## 3. Localizing the two tests
+
+Reflection of the original word preserves the uniform law. We may count words with $0<M=m<N/2$ and multiply by two, using the orientation in [§1 of the deterministic argument](heights.md). Work for large $N$ on (8). Each high vertex is separated from every low vertex by cyclic distance at least
+$$
+        (\omega-2D)/R\ \ge\ N/(2(\log N)^3).
+$$
+Put $b=\lfloor N/(2000(\log N)^3)\rfloor$. Partition the ring into almost equal intervals of length at most $b$. There are at most $C(\log N)^{12}$ choices of the four intervals $A,B,C',D'$ containing respectively the four witnesses of [§4](heights.md). Fix one choice. The gaps between consecutive intervals are at least $100b$. Unwrap the ring with the cut in a spare gap. Choose the parities $\varepsilon,\varepsilon'$ of the two high vertices with these lifts. Define
+$$
+  L_A=\max_{i\in A,\ i\equiv\varepsilon\bmod 2} G_i(0),\qquad
+  L_{C'}=\max_{i\in C',\ i\equiv\varepsilon'\bmod 2}G_i(0).
+$$
+By the maximizing property in [§4](heights.md) the two values are the peak values. For some divisor $T$ of $N$ we therefore need
+$$
+ \begin{split}
+         L_{C'}-L_A &\equiv mT/N\pmod m,\qquad
+                |L_{C'}-L_A|\le C_0 N(\log N)^2,\\
+        |\min_B V-\min_{D'} V|&\le C_0 N(\log N)^2 .              \tag{10}
+ \end{split}
+$$
+The first bound uses $G_i(0)=V_i+\rho i$ with $0<\rho<1/2$ and lifts in one period. The second uses only that both intervals contain low vertices. For any fixed residue with $m>0$, divisor and parities, the first test permits at most $C N(\log N)^2/m$ values for the difference and the second an interval of length $C N(\log N)^2$.
+
+## 4. Varying two arcs independently
+
+Choose a block of $3b$ letters just before and one just after $A$, both inside the gaps. Do the same for $B$, taking all four blocks disjoint and leaving at least two spare sites at each end between blocks and test intervals. The cut may be fixed in the gap between $C'$ and $D'$. For either pair of blocks let $i,j$ be the indices just before its respective starts. Form $b$ disjoint groups of four sites
+$$
+                    i+k,\ i+b+2k,\ j+k,\ j+b+2k
+                               \qquad(1\le k\le b).
+$$
+Call the group active when the letters in order are either $(0,1,1,0)$ or $(1,0,0,1)$. Reveal all other letters and which groups are active, keeping the choices within active groups hidden. These choices are independent fair bits even under the sum condition, as both alternatives have the same total. They also have identical first moments, so $M,m$ are already fixed by the revealed information.
+
+Switching from the first to the second alternative adds one to $h$ on $[i+k,i+b+2k)$ and subtracts one on $[j+k,j+b+2k)$ while keeping its mean fixed. Consequently $G$ and $V$ are raised by $b+k$ throughout the enclosed test interval and unchanged on the other three intervals, up to common offsets. Thus the first test of (10) uses only the hidden bits of the family around $A$, the second only those around $B$. Each family acts by a sum of independent fair bits with consecutive potential weights $b+1,\dots,2b$, retaining precisely the active groups.
+
+Here is the bound on the largest atom of either sum, conditional on the revealed information. Except on a set of probability $C e^{-c b}$ it is at most
+$$
+                                  C b^{-3/2}.                     \tag{11}
+$$
+Indeed, for the set $U$ of active indices, Fourier inversion bounds every atom by
+$$
+ \frac1{2\pi}\int_{-\pi}^\pi
+            \exp\left(-\tfrac12\sum_{k\in U}
+                          \sin^2((b+k)t/2)\right)dt
+$$
+since $|\cos x|\le e^{-\sin^2 x/2}$. Before the total-sum conditioning the activations are independent with a common probability $p>0$. With exponentially small exception $|U|\ge pb/2$, giving a lower bound $c b^3 t^2$ on the sine-square sum for $|t|\le1/(2b)$.
+
+For $1/(2b)\le |t|\le\pi$ the full sum over $k=1,\ldots,b$ is at least $c b$ uniformly. For $|t|\ge4\pi/b$ use the geometric sum of exponentials, bounded in modulus by $\pi/|t|$. On the remaining interval, writing $s=b|t|\in[1/2,4\pi]$, the average converges uniformly to $\int_1^2\sin^2(xs/2)\,dx$, which has positive minimum there. By the bounded independent sum inequality, the active sum is at least $c' b$ with failure probability $C e^{-c'' b}$ at each fixed $t$. Use a mesh of width at most $b^{-2}$ including the endpoints. The derivative of the sum has magnitude at most $C b^2$, so the bound holds with changed constants simultaneously throughout the interval, still except with exponentially small probability. Conditioning costs only a constant by §1 since the group letters use at most $3N/4$ sites. Integrating the two bounds proves (11).
+
+## 5. Summation
+
+On the good event of (11) in both families, conditional on the revealed information with $0<M=m<N/2$, (10) has probability at most
+$$
+      C\,\frac{N(\log N)^2}{m}\,b^{-3/2}
+           \cdot N(\log N)^2\,b^{-3/2}.
+$$
+For the second test, the possible shifts are integral even if the offset of the difference of minima is fractional. No independence with the value of the residue or the events (8) is required. We bound (10) **without conditioning on (8)**. Averaging the displayed bound with (9) gives $C(\log N)^{14}/N^2$ for the fixed choice of intervals, parities and divisor, plus an exponentially small error. Summing over choices, and adding the exception in (8), proves (6) with logarithmic power $26$. This gives $O_\epsilon(N^{-2+\epsilon})$ for each $\epsilon>0$, since $\tau(N)=N^{o(1)}$. Indeed for fixed $s>0$ the multiplicity factor $e+1$ for a prime power $p^e$ is at most $p^{es}$ for all sufficiently large $p$, and the remaining finitely many primes cost bounded factors.
